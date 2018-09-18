@@ -85,7 +85,7 @@ Esclarecimento de dúvidas dos workshops:
 * [Planet Proto](https://github.com/sporto/planetproto)
 
 
-## <a name="aula-05">Aula 06 - Laboratório</a>
+## <a name="aula-06">Aula 06 - Laboratório</a>
 _21-09-2018_
 
 Esclarecimento de dúvidas dos workshops:
