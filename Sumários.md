@@ -112,5 +112,10 @@ _25-09-2018_
 
 ***
 
+* **Função Construtora**
+* Chamada realizada com o operador prefixo `new`
+* O operador `new` altera o significado do `this` que refere o objecto criado;
+* O construtor retorna implicitamente o novo objecto (`this`) a não ser que haja retorno explícito;
+
 * **Função Construtora** --- tem uma **propriedade explícita** `prototype`.
 * Objecto ––– `constructor` –––\> função Construtora (código) ––– `prototype` –––\> objecto Protótipo.
