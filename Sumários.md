@@ -76,6 +76,13 @@ propriedades de `obj` e executa os seus métodos.
   * Como construtor -- `this` igual ao objecto criado e.g. `new funcName()`
   * com `apply()` ou `call()`
 
+**Closure**:
+
+  * Por cada chamada a uma função é criado um novo conjunto de variáveis com o contexto dessa função;
+  * As funções internas têm acesso às variáveis locais (parâmetros, ou não);
+  * Exemplo de captura de parâmetros na definição de métodos de um objecto.
+  
+  
 ## <a name="aula-05">Aula 05 - Laboratório</a>
 _21-09-2018_
 
@@ -103,9 +110,6 @@ _25-09-2018_
 
 ***
 
-* Uma função tem uma propriedade `name` que guarda o nome declarado na função.
-* **Funções anónimas têm a propriedade name igual `""` string vazia**.
-* O **nome da variável que refere uma função** `!=` da propriedade `name` dessa função 
 * Todas as funções recebem dois parâmetros implícitos: `this` e `arguments`
 * `arguments` é uma colecção com o mesmo comportamento de array mas **sem os seus métodos**.
 * O número de **argumentos**, não tem que coincidir com o número de **parâmetros**
@@ -116,6 +120,21 @@ _25-09-2018_
 * Chamada realizada com o operador prefixo `new`
 * O operador `new` altera o significado do `this` que refere o objecto criado;
 * O construtor retorna implicitamente o novo objecto (`this`) a não ser que haja retorno explícito;
-
 * **Função Construtora** --- tem uma **propriedade explícita** `prototype`.
 * Objecto ––– `constructor` –––\> função Construtora (código) ––– `prototype` –––\> objecto Protótipo.
+* O protótipo serve de “_modelo_” à criação de novos objectos
+* Cada objecto tem uma **propriedade implícita** que **refere o seu protótipo**.
+* Exemplos de actualização do `prototype` e reflexo nos objectos com esse `prototype`
+* `__proto__` -- !!!!**Não standard**!!!!!!
+* `Object.create(prototipo)` -- cria um novo objecto cujo protótipo é o parâmetro recebido
+* `Object.setPrototypeOf()`
+* `Object.getPrototypeOf()`
+* Utilização de `Function::call()` para chamar um construtor "_base_"
+
+***
+
+* _Properties Lookup_ (**o objecto tem precedência sobre o protótipo**)
+   * Primeiro procura no objecto uma propriedade com o nome igual 
+   * Caso não encontre, então procura no `prototype` uma propriedade com esse nome
+* **_prototype chain_**
+* Sobreposição de propriedades e comportamento do **_prototype chain_**
