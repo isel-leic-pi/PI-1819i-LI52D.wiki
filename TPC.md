@@ -18,5 +18,5 @@
 
 ## <a name="tpc-05">TPC 05</a> ##
 
-Alterar o programa `app10-tcp-server` para aceitar da linha de comando vários nomes de ficheiros.
+Alterar o programa `app06-tcp-server` para aceitar da linha de comando vários nomes de ficheiros.
 A aplicação escuta alterações sobre todos os ficheiros e notifica todos os clientes.
