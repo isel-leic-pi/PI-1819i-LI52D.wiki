@@ -8,7 +8,7 @@
 * [Aula 07 - Funções e Prototype](#aula-07)
 * [Aula 08 - Node.js, Async vs Sync - Cap 1](#aula-08)
 * [Aula 09 - Módulos, Async vs Sync - Cap 2](#aula-09)
-* [Aula 10 - Networking](#aula-10 - Cap 3)
+* [Aula 10 - Networking - Cap 3](#aula-10)
 
 **Livro de Referência**: [Node.js 8 the Right Way](https://pragprog.com/book/jwnode2/node-js-8-the-right-way)
 
