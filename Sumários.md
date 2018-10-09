@@ -9,6 +9,7 @@
 * [Aula 08 - Node.js, Async vs Sync - Cap 1](#aula-08)
 * [Aula 09 - Módulos, Async vs Sync - Cap 2](#aula-09)
 * [Aula 10 - Networking - Cap 3](#aula-10)
+* [Aula 11 - Networking - Cap 3](#aula-11)
 
 **Livro de Referência**: [Node.js 8 the Right Way](https://pragprog.com/book/jwnode2/node-js-8-the-right-way)
 
@@ -238,7 +239,7 @@ _9-10-2018_
 
 * Implementação de um protocolo baseado em JSON
 * `JSON.stringfy` e `JSON.parse`
-Implementação do `tcp-client`:
+* Implementação do `tcp-client`
 * `client = require('net').connect(port) `
 * `client.on('error',  err => console.log('ERROR: ' + err.message))`
 * `client.on('data', data => { ... }`
