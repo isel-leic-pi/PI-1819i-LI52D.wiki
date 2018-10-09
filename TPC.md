@@ -20,3 +20,10 @@
 
 Alterar o programa `app06-tcp-server` para aceitar da linha de comando vários nomes de ficheiros.
 A aplicação escuta alterações sobre todos os ficheiros e notifica todos os clientes.
+
+## <a name="tpc-06">TPC 06</a> ##
+
+1. Verificar que **falha** o cliente `app07-tcp-client.js` com a  execução do servidor `node app07-tcp-server-json.js file1.txt file3.txt file2.txt`
+2. Verificar a correcção do ponto 1. com o cliente `app08-tcp-client-parser.js`
+3. Implementar o serviço de teste `test-json-service.js` da secção _Implementing a Test Service_ do Capítulo 3 do livro verificando que falha o cliente `app07-tcp-client.js` e funciona o cliente `app08-tcp-client-parser.js`
+

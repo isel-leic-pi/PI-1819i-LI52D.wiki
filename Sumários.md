@@ -234,3 +234,34 @@ _9-10-2018_
 
 * Implementação de um protocolo baseado em JSON
 * `JSON.stringfy` e `JSON.parse`
+* Resolução do TPC05: suporte para observar alterações de mais que um ficheiro.
+
+***
+Implementação do `tcp-client`:
+* `client = require('net').connect(port) `
+* `client.on('error',  err => console.log('ERROR: ' + err.message))`
+* `client.on('data', data => { ... }`
+
+***
+
+* Limites dos **Eventos** `!=` Limites das **Mensagens**
+* Exemplo de erros: 
+  1. Evento `data` com 2 mensagens JSON
+  2. Mensagem JSON dividida em 2 ocorrências do Evento `data`.
+* Reestruturação do Cliente `tcp-client`: 
+  1. _Buffering incoming data_ (objecto `StreamJsonParser`)
+  2. _Handle each message_
+* `tcp-client` `<---- msg ---` `:StreamJsonParser` `<--- data ---` `:Socket`
+* Especificação do módulo `stream-json-parser` que extende `EventEmitter`
+* `EventEmitter` - canal de eventos e gestão de _listeners_ desses eventos.
+* `EventEmitter` método `emit(eventName[, ...args])`
+* `Socket` `----|>` `Stream` `----|>` `EventEmitter`
+
+***
+
+Node.js 8 the right way (2nd Edition): 
+* Capítulo 3 - Extending Core Classes in Custom Modules
+
+**TPC**
+1. [TPC6](https://github.com/isel-leic-pi/PI-1819i-LI52D/wiki/TPC#tpc-06)
+
