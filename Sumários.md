@@ -232,11 +232,12 @@ Node.js 8 the right way (2nd Edition):
 ## <a name="aula-11">Aula 11 - Networking</a>
 _9-10-2018_
 
-* Implementação de um protocolo baseado em JSON
-* `JSON.stringfy` e `JSON.parse`
 * Resolução do TPC05: suporte para observar alterações de mais que um ficheiro.
 
 ***
+
+* Implementação de um protocolo baseado em JSON
+* `JSON.stringfy` e `JSON.parse`
 Implementação do `tcp-client`:
 * `client = require('net').connect(port) `
 * `client.on('error',  err => console.log('ERROR: ' + err.message))`
