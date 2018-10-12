@@ -10,6 +10,8 @@
 * [Aula 09 - Módulos, Async vs Sync - Cap 2](#aula-09)
 * [Aula 10 - Networking - Cap 3](#aula-10)
 * [Aula 11 - Networking - Cap 3](#aula-11)
+* [Aula 12 - CommonJS, NPM e package.json - Cap 3](#aula-12)
+* [Aula 13 - Testes Unitários - Cap 3](#aula-13)
 
 **Livro de Referência**: [Node.js 8 the Right Way](https://pragprog.com/book/jwnode2/node-js-8-the-right-way)
 
@@ -267,3 +269,54 @@ Node.js 8 the right way (2nd Edition):
 **TPC**
 1. [TPC6](https://github.com/isel-leic-pi/PI-1819i-LI52D/wiki/TPC#tpc-06)
 
+
+## <a name="aula-12">Aula 12 - CommonJS, NPM e package.json</a>
+_2-10-2018_  
+
+* Simulação do erro `test-json-service.js`
+
+***
+
+* Definição de módulos em Node.js segundo o formato **CommonJS**
+  * Objecto exportado: `module.exports`
+  * Utilização do módulo: `require('./module-name');`,
+
+* Utilização de `class`, `extends`, `constructor`, `static`, `super`:
+  * `extends` `<=>` `FuncCtor.prototype = Object.create(CtorBase.prototype)`
+  * `super()` `<=>` `CtorBase.call(this, ...)`
+  * `static` `<=>` `FuncCtor.nomeProp = ....`
+  * método de instância `<=>` `FuncCtor.prototype.nomeMetodo = function() {...}`
+
+***
+
+* `package.json` -- guarda a decrição das **dependências**
+* `npm init`
+* `npm install` -- download das bibliotecas especificadas em `package.json`
+* `npm install <pkg> --save` -- download módulo `<pkg>` e actualiza `package.json`
+* Repositório local `node_modules` -- incluir no `.gitignore`
+* Runtime vs Dev _dependencies_
+* E.g. `npm install --save-dev --save-exact mocha@3.4.2`
+* `npm install --production` -- **não** instala as dev dependencies.
+* _Semantic Version_
+
+***
+
+Node.js 8 the right way (2nd Edition): 
+* Capítulo 3 - Installing with npm; Semantic Versioning;
+
+## <a name="aula-13">Aula 13 - Testes Unitários</a>
+_8-10-2018_  
+
+* Estrutura de um teste unitário
+* Desenho de um teste unitário que replique o erro do `test-json-service.js`
+* Testes Unitários com [Mocha](https://mochajs.org/#interfaces)
+* _Behavior-driven development_ (BDD) 
+* _Behavior-Driven Development with Mocha and Chai_
+* _Chai’s expect style_
+* `assert.equal(expected, actual)` vs `expect(actual).to.have.a....`
+
+***
+
+Node.js 8 the right way (2nd Edition): 
+* Capítulo 3 - Developing Unit Tests with Mocha
+* Capítulo 5 - Behavior-Driven Development with Mocha and Chai
