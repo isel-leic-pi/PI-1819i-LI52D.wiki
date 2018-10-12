@@ -30,6 +30,6 @@ A aplicação escuta alterações sobre todos os ficheiros e notifica todos os c
 ## <a name="tpc-07">TPC 07</a> ##
 
 * concluir os testes unitários [`stream-json-parser-test.js`](https://github.com/isel-leic-pi/PI-1819i-LI52D/blob/master/aula13-unit-tests/test/stream-json-parser-test.js) referentes aos casos 2 e 3.
-* Substituir a utilização do `assert` pelo idioma `expect` da biblioteca Chai.
+* Substituir a utilização do `assert` pelo idioma `expect` da [biblioteca Chai](https://www.chaijs.com/api/bdd/).
 
 **Referência**: Capítulo 5 - Behavior-Driven Development with Mocha and Chai
