@@ -27,3 +27,9 @@ A aplicação escuta alterações sobre todos os ficheiros e notifica todos os c
 2. Verificar a correcção do ponto 1. com o cliente `app08-tcp-client-parser.js`
 3. Implementar o serviço de teste `test-json-service.js` da secção _Implementing a Test Service_ do Capítulo 3 do livro verificando que falha o cliente `app07-tcp-client.js` e funciona o cliente `app08-tcp-client-parser.js`
 
+## <a name="tpc-07">TPC 07</a> ##
+
+* concluir os testes unitários [`stream-json-parser-test.js`](https://github.com/isel-leic-pi/PI-1819i-LI52D/blob/master/aula13-unit-tests/test/stream-json-parser-test.js) referentes aos casos 2 e 3.
+* Substituir a utilização do `assert` pelo idioma `expect` da biblioteca Chai.
+
+**Referência**: Capítulo 5 - Behavior-Driven Development with Mocha and Chai

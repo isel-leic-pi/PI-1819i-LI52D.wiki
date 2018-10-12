@@ -315,6 +315,10 @@ _8-10-2018_
 * _Chai’s expect style_
 * `assert.equal(expected, actual)` vs `expect(actual).to.have.a....`
 
+**TPC**:
+1. [TPC7](https://github.com/isel-leic-pi/PI-1819i-LI52D/wiki/TPC#tpc-07)
+2. **Concluir** o [TPC4: Learn you node](https://github.com/isel-leic-pi/PI-1819i-LI52D/wiki/TPC#tpc-04)
+
 ***
 
 Node.js 8 the right way (2nd Edition): 
