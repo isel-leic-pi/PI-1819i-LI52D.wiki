@@ -12,6 +12,8 @@
 * [Aula 11 - Networking - Cap 3](#aula-11)
 * [Aula 12 - CommonJS, NPM e package.json - Cap 3](#aula-12)
 * [Aula 13 - Testes Unitários - Cap 3](#aula-13)
+* [Aula 14 - HTTP; ElasticSearch](#aula-14)
+
 
 **Livro de Referência**: [Node.js 8 the Right Way](https://pragprog.com/book/jwnode2/node-js-8-the-right-way)
 
@@ -324,3 +326,60 @@ _8-10-2018_
 Node.js 8 the right way (2nd Edition): 
 * Capítulo 3 - Developing Unit Tests with Mocha
 * Capítulo 5 - Behavior-Driven Development with Mocha and Chai
+
+## <a name="aula-14">Aula 14 - HTTP; ElasticSearch</a>
+_16-10-2018_
+
+* Características do HTTP: nível aplicacional; _stateless_; pedido-resposta; o protocolo subjacente deve suportar entrega fiável – e.g. TCP.
+* Sintaxe de um pedido e resposta HTTP;
+* Alguns headers; _Host_; _content-type_; _content-length_;
+* **Schemes**, e.g. _scheme_ `http://`--DNS e protocolo http
+* Pedidos e resposta HTTP via _telnet_:
+```
+> set crlf
+> open www.example.com 80
+> PRES ENTER
+> GET / HTTP/1.1
+> Host: www.example.com
+> duas vezes CRLF
+```
+* Demonstração de pedidos e resposta HTTP via _curl_ e _browser_;
+* Gamas de códigos de estado HTTP: 100, 200, 300, 400 e 500.
+* HTTP status code `200 ok` e `201 Created`.
+* Parâmetros em _query-string_
+* **URIs**, **recursos** e sua **representação**. 
+* Exemplo do mesmo *recurso* com duas representações XML ou json:
+  * [api.worldweatheronline.com/past-weather.ashx?format=xml](http://api.worldweatheronline.com/premium/v1/past-weather.ashx?q=37.017,-7.933&date=2018-04-01&enddate=2018-04-30&tp=24&format=xml&key=2b47b86dfc2a4212b9f95738181610)
+  * [api.worldweatheronline.com/past-weather.ashx?format=json](http://api.worldweatheronline.com/premium/v1/past-weather.ashx?q=37.017,-7.933&date=2018-04-01&enddate=2018-04-30&tp=24&format=json&key=2b47b86dfc2a4212b9f95738181610)
+
+***
+
+* ElasticSearch - _schema-free_ + RESTful + NoSQL
+* ElasticSearch - Armazena e indexa documentos JSON via HTTP
+* _run_: `> elasticsearch`
+* RESTFull - baseado em HTTP + recursos identificados por URI
+  * HTTP GET - retorna um recurso
+  * HTTP PUT - actualiza um recurso identificado por um URI
+  * HTTP POST - quando o URI não é conhecido
+  * HTTP REMOVE - remove um recurso
+* Elastic - Recursos = Documentos JSON
+* Documentos JSON URI = `elastic host``/``indice``/``type`
+   * `curl http://localhost:9200/_cat` -- informação do cluster
+   * `curl http://localhost:9200/_cat/indices` -- listar índices
+   * `curl http://localhost:9200/_all` -- detalhes de todos os índice
+   * `curl http://localhost:9200/books` -- detalhes de um índice, e.g. `books`
+   * `curl http://localhost:9200/books/_search` -- listar documentos de um índice, e.g. `books`
+   * `curl http://localhost:9200/books/book/pg1001` -- detalhes de um documento com `_id` = `pg1001` e `type` = `book`
+* Manipular: 
+   * `curl -X PUT http://localhost:9200/books` -- Criar um índice, e.g. `books`
+   * `curl -X DELETE http://localhost:9200/books/book/pg1001` -- Apagar o documento com `_id` = `pg1001`
+   * `curl -X POST` versus `PUT` para criar um documento com o conteúdo do ficheiro `The-Art-of-War.json`.
+
+`curl -X PUT --data "@task1.json" -H "Content-Type: application/json" http://localhost:9200/tasks/task/t01`
+`curl -X POST --data "@task2.json" -H "Content-Type: application/json" http://localhost:9200/tasks/task`
+
+
+***
+
+Node.js 8 the right way (2nd Edition): 
+* Capítul 6 -- Commanding Databases
