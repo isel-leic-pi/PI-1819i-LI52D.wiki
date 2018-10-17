@@ -13,6 +13,8 @@
 * [Aula 12 - CommonJS, NPM e package.json - Cap 3](#aula-12)
 * [Aula 13 - Testes Unitários - Cap 3](#aula-13)
 * [Aula 14 - HTTP; ElasticSearch](#aula-14)
+* [Aula 15 - Laboratório 3](https://github.com/isel-leic-pi/PI-1819i-LI52D/wiki/Laborat%C3%B3rio-3)
+* [Aula 16 - Laboratório 3](https://github.com/isel-leic-pi/PI-1819i-LI52D/wiki/Laborat%C3%B3rio-3)
 
 
 **Livro de Referência**: [Node.js 8 the Right Way](https://pragprog.com/book/jwnode2/node-js-8-the-right-way)
@@ -384,3 +386,13 @@ _16-10-2018_
 
 Node.js 8 the right way (2nd Edition): 
 * Capítul 6 -- Commanding Databases
+
+## <a name="aula-15">Aula 15 - Laboratório 3</a>
+_19-10-2018_
+
+[Enunciado do Laboratório 3](https://github.com/isel-leic-pi/PI-1819i-LI52D/wiki/Laborat%C3%B3rio-3)
+
+## <a name="aula-16">Aula 16 - Laboratório 3</a>
+_19-10-2018_
+
+[Enunciado do Laboratório 3](https://github.com/isel-leic-pi/PI-1819i-LI52D/wiki/Laborat%C3%B3rio-3)

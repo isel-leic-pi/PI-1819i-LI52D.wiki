@@ -33,3 +33,7 @@ A aplicação escuta alterações sobre todos os ficheiros e notifica todos os c
 * Substituir a utilização do `assert` pelo idioma `expect` da [biblioteca Chai](https://www.chaijs.com/api/bdd/).
 
 **Referência**: Capítulo 5 - Behavior-Driven Development with Mocha and Chai
+
+## <a name="tpc-08">TPC 08</a> ##
+
+[Enunciado do Laboratório 3](https://github.com/isel-leic-pi/PI-1819i-LI52D/wiki/Laborat%C3%B3rio-3)
