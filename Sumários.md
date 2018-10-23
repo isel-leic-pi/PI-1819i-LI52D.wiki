@@ -13,9 +13,9 @@
 * [Aula 12 - CommonJS, NPM e package.json - Cap 3](#aula-12)
 * [Aula 13 - Testes Unitários - Cap 3](#aula-13)
 * [Aula 14 - HTTP; ElasticSearch](#aula-14)
-* [Aula 15 - Laboratório 3](https://github.com/isel-leic-pi/PI-1819i-LI52D/wiki/Laborat%C3%B3rio-3)
-* [Aula 16 - Laboratório 3](https://github.com/isel-leic-pi/PI-1819i-LI52D/wiki/Laborat%C3%B3rio-3)
-
+* [Aula 15 - Laboratório 3](#aula-15)
+* [Aula 16 - Laboratório 3](#aula-16)
+* [Aula 17 - Laboratório 3](#aula-17)
 
 **Livro de Referência**: [Node.js 8 the Right Way](https://pragprog.com/book/jwnode2/node-js-8-the-right-way)
 
@@ -363,7 +363,7 @@ _16-10-2018_
   * HTTP GET - retorna um recurso
   * HTTP PUT - actualiza um recurso identificado por um URI
   * HTTP POST - quando o URI não é conhecido
-  * HTTP REMOVE - remove um recurso
+  * HTTP DELETE - remove um recurso
 * Elastic - Recursos = Documentos JSON
 * Documentos JSON URI = `elastic host``/``indice``/``type`
    * `curl http://localhost:9200/_cat` -- informação do cluster
