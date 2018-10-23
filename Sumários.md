@@ -392,7 +392,24 @@ _19-10-2018_
 
 [Enunciado do Laboratório 3](https://github.com/isel-leic-pi/PI-1819i-LI52D/wiki/Laborat%C3%B3rio-3)
 
+
+* módulo `request`
+* `request.<method>(options, (err, res, body) => { ... })`
+* `options`: 
+  * `uri` -- _fully qualified uri _
+  * `body` -- `Buffer`, `String` ou `ReadStream`.
+  * `json` -- se `true` então:
+    * o valor de `body` é serializado em JSON
+    * adiciona o header `Content-type: application/json`
+    * faz parse do `body` da resposta como JSON
+* ElasticSearch `_serch?q=...` permite definir uma query na forma `propertyName:value`
+
 ## <a name="aula-16">Aula 16 - Laboratório 3</a>
 _19-10-2018_
 
 [Enunciado do Laboratório 3](https://github.com/isel-leic-pi/PI-1819i-LI52D/wiki/Laborat%C3%B3rio-3)
+
+## <a name="aula-17">Aula 17 - Laboratório 3</a>
+_23-10-2018_
+
+Esclarecimento de dúvidas e avaliação da implementação do [Laboratório 3](https://github.com/isel-leic-pi/PI-1819i-LI51N/wiki/Laborat%C3%B3rio-3).
