@@ -16,6 +16,8 @@
 * [Aula 15 - Laboratório 3](#aula-15)
 * [Aula 16 - Laboratório 3](#aula-16)
 * [Aula 17 - Laboratório 3](#aula-17)
+* [Aula 18 - _Manipulating Documents RESTfully_ (Cap 7)](#aula-18)
+* [Aula 19 - Composição de operações assíncronas](#aula-19)
 
 **Livro de Referência**: [Node.js 8 the Right Way](https://pragprog.com/book/jwnode2/node-js-8-the-right-way)
 
@@ -413,3 +415,63 @@ _19-10-2018_
 _23-10-2018_
 
 Esclarecimento de dúvidas e avaliação da implementação do [Laboratório 3](https://github.com/isel-leic-pi/PI-1819i-LI51N/wiki/Laborat%C3%B3rio-3).
+
+## <a name="aula-18">Aula 18 - _Manipulating Documents RESTfully_ (Cap 7)</a>
+
+* **Abordagem ao Capítulo 7 ainda será SEM `Express` e SEM `Promise`**
+
+***
+
+* _Project Gutenberg_ -- catálogo de  ficheiros RDF (Resource Description Framework) de mais de 53000 livros.
+* `databases/rdf-to-bulk.js` -- Migrar dados de XML `-->` JSON (i.e. `bulk_pg.js`)
+* Inserir no ElasticSearch documentos em _bulk_ com o conteúdo do ficheiro `bulk_pg.json`:
+```
+curl -X POST 
+     -H "Content-Type: application/json" 
+     --data-binary "@bulk_pg.json" 
+     http://localhost:9200/books/book/_bulk`
+```
+
+***
+* Passagem de parâmetros/dados por:
+   1. _query-string_ 
+   2. corpo do pedido
+   3. _route parameters_
+
+* Especificação de uma RESTful API para grupos de livros (`bundle`) com endpoints:
+  * `POST   /api/bundle?name=<name>`  -- insere um novo _bundle_
+  * `DELETE /api/bundle/id`  -- insere um novo _bundle_
+  * `GET    /api/bundle/<id>` -- lê um _bundle_ com o `id`
+  * `PUT    /api/bundle/<id>/book/<pgid>` -- adiciona o livro `pgid` ao _bundle_ 
+  
+* Exemplo de um bundle: 
+```js
+{
+    "name": "light reading",
+    "books": [{
+        "id": "pg132",
+        "title": "The Art of War"
+    },{
+        "id": "pg2680",
+        "title": "Meditations",
+    },{
+        "id": "pg6456",
+        "title": "Public Opinion"
+    }]
+}
+```
+
+## <a name="aula-19">Aula 19 - Composição de operações assíncronas</a>
+
+* Desenvolver o módulo `Bundle` de suporte à RESTful API com métodos:
+  * `create(name, cb)`
+  * `delete(id, cb)`
+  * `get(id, cb)`
+  * `addBook(id, pgId, cb)` `=>` 3 pedidos HTTP:
+     * GET `/localhost:9200/bundles/bundle/<pgid>`
+     * GET `/localhost:9200/books/book/<pgid>`
+     * PUT `/localhost:9200/bundles/bundle/<pgid>` novo `bundle`
+
+* Implementação de uma função `parallel(tasks, callback)` -- _Run the `tasks` array of functions in parallel. If any of the functions pass an error to its callback, the main `callback` is immediately called with the value of the error. Once the `tasks` have completed, the results are passed to the final `callback` as an array._
+
+* Cap 7 -- Manipulating Documents RESTfully
