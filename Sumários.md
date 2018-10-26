@@ -474,4 +474,12 @@ curl -X POST
 
 * Implementação de uma função `parallel(tasks, callback)` -- _Run the `tasks` array of functions in parallel. If any of the functions pass an error to its callback, the main `callback` is immediately called with the value of the error. Once the `tasks` have completed, the results are passed to the final `callback` as an array._
 
+***
+
 * Cap 7 -- Manipulating Documents RESTfully
+
+***
+
+**TPC**
+[**TPC9: `parallel(tasks, callback)`**](https://github.com/isel-leic-pi/PI-1819i-LI52D/wiki/TPC#tpc-09)
+
