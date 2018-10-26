@@ -37,3 +37,12 @@ A aplicação escuta alterações sobre todos os ficheiros e notifica todos os c
 ## <a name="tpc-08">TPC 08</a> ##
 
 [Enunciado do Laboratório 3](https://github.com/isel-leic-pi/PI-1819i-LI52D/wiki/Laborat%C3%B3rio-3)
+
+## <a name="tpc-09">TPC 09</a> ##
+
+1. Implementar o módulo `parallel.js` que exporta a função utilitária `parallel(tasks, callback)` -- _Run the `tasks` array of functions in parallel. If any of the functions pass an error to its callback, the main `callback` is immediately called with the value of the error. Once the `tasks` have completed, the results are passed to the final `callback` as an array._
+
+2. Implementar um teste unitário para o módulo anterior baseado no exemplo de [https://caolan.github.io/async/docs.html#parallel](https://caolan.github.io/async/docs.html#parallel)
+
+3. Alterar a implementação do método [addBook()](https://github.com/isel-leic-pi/PI-1819i-LI52D/blob/master/aula19-b4-addBook-to-Bundle/lib/bundles.js#L42) para que os dois pedidos GET de `books` e `bundles` sejam executados em paralelo através da utilização da função `parallel` do ponto 1.
+

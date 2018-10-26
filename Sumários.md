@@ -429,7 +429,7 @@ Esclarecimento de dúvidas e avaliação da implementação do [Laboratório 3](
 curl -X POST 
      -H "Content-Type: application/json" 
      --data-binary "@bulk_pg.json" 
-     http://localhost:9200/books/book/_bulk`
+     http://localhost:9200/books/book/_bulk
 ```
 
 ***
