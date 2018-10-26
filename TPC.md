@@ -42,7 +42,17 @@ A aplicação escuta alterações sobre todos os ficheiros e notifica todos os c
 
 1. Implementar o módulo `parallel.js` que exporta a função utilitária `parallel(tasks, callback)` -- _Run the `tasks` array of functions in parallel. If any of the functions pass an error to its callback, the main `callback` is immediately called with the value of the error. Once the `tasks` have completed, the results are passed to the final `callback` as an array._
 
-2. Implementar um teste unitário para o módulo anterior baseado no exemplo de [https://caolan.github.io/async/docs.html#parallel](https://caolan.github.io/async/docs.html#parallel)
+2. Implementar um teste unitário para o módulo anterior baseado no seguinte exemplo:
+
+```js
+const tasks = [
+    cb => setTimeout(() => cb(null, 'one'), 200),
+    cb => setTimeout(() => cb(null, 'two'), 100)
+]
+parallel(tasks,(err, results) => {
+    // the results array will equal ['one','two'] even though
+    // the second function had a shorter timeout.
+})
+```
 
 3. Alterar a implementação do método [addBook()](https://github.com/isel-leic-pi/PI-1819i-LI52D/blob/master/aula19-b4-addBook-to-Bundle/lib/bundles.js#L42) para que os dois pedidos GET de `books` e `bundles` sejam executados em paralelo através da utilização da função `parallel` do ponto 1.
-
