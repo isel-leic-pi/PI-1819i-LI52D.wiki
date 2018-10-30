@@ -527,8 +527,9 @@ module.exports = (app) => {
 ```js
 const app = new WebServer()
 require('./bundle-web-api')(app)
-const server = http.createServer(app.router)
-server.listen(3000)
+http
+    .createServer(app.router)
+    .listen(3000)
 
 function WebServer() {
     const routes = []
