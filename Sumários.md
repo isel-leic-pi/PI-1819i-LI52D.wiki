@@ -518,6 +518,7 @@ module.exports = (app) => {
         }
         return false
     }
+    function getBundle(req, res) { ... }
     ...
 }
 ```
