@@ -18,6 +18,7 @@
 * [Aula 17 - Laboratório 3](#aula-17)
 * [Aula 18 - _Manipulating Documents RESTfully_ (Cap 7)](#aula-18)
 * [Aula 19 - Composição de operações assíncronas](#aula-19)
+* [Aula 20 - Servidor Web; Módulo http](#aula-20)
 
 **Livro de Referência**: [Node.js 8 the Right Way](https://pragprog.com/book/jwnode2/node-js-8-the-right-way)
 
@@ -483,3 +484,49 @@ curl -X POST
 **TPC**
 [**TPC9: `parallel(tasks, callback)`**](https://github.com/isel-leic-pi/PI-1819i-LI52D/wiki/TPC#tpc-09)
 
+
+## <a name="aula-20">Aula 20 - Servidor Web; Módulo http</a>
+
+* `const http = require('http')` -- modulo `http`
+* `http.createServer(requestListener).listen(port)`
+* `const requestListener = (req, resp) => {...}`:
+   * `req.method` -- método HTTP
+   * `req.url` -- URL do pedido HTTP
+   * `req.headers` -- cabeçalhos do pedido HTTP
+   * `const {pathname, query} = require('url').parse(url, true)`
+   * `resp.statusCode = 200`
+   * `resp.setHeader('Content-Type', 'application/json')`
+   * `resp.end(...)`
+
+* Postman -- _API Development Environment_
+* Desenvolvimento de `bundles-server` e `bundles-web-api` sobre um _mock_ do serviço de `bundle` -- `bundle-mock`: 
+   * `bundles-server` -- servidor Web e router
+   * `bundles-web-api` -- Definição das rotas e seu registo no servidor Web
+* Layout de `bundles-web-api`:
+
+```
+module.exports = (app) => {
+    app.use(postBundle)
+    app.use(getBundle)
+    app.use(resourceNotFound)
+}
+```
+
+* Layout de `bundles-server`:
+
+```
+const app = new WebServer()
+require('./bundle-web-api')(app)
+const server = http.createServer(app.router)
+server.listen(3000)
+
+function WebServer() {
+    const routes = []
+    this.use = (route) => routes.push(route)
+    this.router = (req, res) => routes.find(route => route(req, resp))
+}
+```
+
+****
+* _Destructuring Assignment_
+* [Anatomy of an HTTP Transaction](https://nodejs.org/en/docs/guides/anatomy-of-an-http-transaction/)
