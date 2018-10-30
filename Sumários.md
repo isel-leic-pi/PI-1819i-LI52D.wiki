@@ -504,10 +504,11 @@ curl -X POST
    * `bundles-web-api` -- Definição das rotas e seu registo no servidor Web
 * <a name="layout-web-api">Layout de `bundles-web-api`</a>:
 
-```
+```js
 module.exports = (app) => {
     app.use(postBundle)
     app.use(getBundle)
+    ...
     app.use(resourceNotFound)
 
     function postBundle(req, res) {
@@ -523,7 +524,7 @@ module.exports = (app) => {
 
 * Layout de `bundles-server`:
 
-```
+```js
 const app = new WebServer()
 require('./bundle-web-api')(app)
 const server = http.createServer(app.router)
