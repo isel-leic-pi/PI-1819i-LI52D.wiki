@@ -19,6 +19,8 @@
 * [Aula 18 - _Manipulating Documents RESTfully_ (Cap 7)](#aula-18)
 * [Aula 19 - Composição de operações assíncronas](#aula-19)
 * [Aula 20 - Servidor Web; Módulo http](#aula-20)
+* [Aula 21 - Laboratório parte 1 do trabalho](#aula-21)
+* [Aula 22 - Laboratório parte 1 do trabalho](#aula-22)
 
 **Livro de Referência**: [Node.js 8 the Right Way](https://pragprog.com/book/jwnode2/node-js-8-the-right-way)
 
@@ -542,3 +544,32 @@ function WebServer() {
 ****
 * _Destructuring Assignment_
 * [Anatomy of an HTTP Transaction](https://nodejs.org/en/docs/guides/anatomy-of-an-http-transaction/)
+
+## <a name="aula-21">Aula 21 - Laboratório parte 1 do trabalho</a>
+
+Esclarecimento de dúvidas da [parte 1 do trabalho](trabs/PI-1819-1-Trab-P1.pdf).
+
+1. Implementar o ponto 1 do enunciado: "_Desenhar e documentar as rotas da API da aplicação FOCA ..._".
+2. Apresentar a solução resultante do ponto 1. ao docente, antes de iniciar qualquer implementação.
+3. Implementar o ponto 2 do enunciado "_Criar uma coleção no Postman (exº Foca) ..._":
+   1. Adicionar a essa coleção um pedido para cada uma das rotas definidas em 1 (neste momento não será possível realizar estes pedidos, mas ficam já definidos e guardados na colecção Foca).
+   2. **NOTA**: outros pedidos para o `football-data` ou base de dados devem ser guardados noutra colecção para o efeito, `football-data` ou `foca-db`.
+3. Implementar no `foca-server.js` o atendimento de 3 pedidos da colecção Foca do Postman (usando dados locais)
+   1. Para os 3 pedidos adicionar os respectivos testes unitários no Postman.
+   2. Estruturar e dividir o código de `foca-server.js` entre: `foca-server.js` e `web-api/foca-web-api.js`. Pode seguir a abordagem da [aula 20](#layout-web-api)
+   3. Verificar que os testes unitários dos 3 pedidos continuam a passar no Postman.
+   4. Estruturar e dividir o código de `web-api/foca-web-api.js` entre:  `web-api/foca-web-api.js` e `services/foca-service-mock.js`
+4. Criar a estrutura final do projeto com os seguintes ficheiros:
+   * `package.json`
+   * `foca-server.js`
+   * `web-api/foca-web-api.js`
+   * `services/foca-service.js`
+   * `data/football-data.js`
+   * `data/foca-db.js`
+   * `tests/foca-web-api-tests.js`
+   * `tests/foca-service-tests.js`
+5. Prosseguir com a implementação das restantes rotas do ponto 1. em `web-api/foca-web-api.js` e respectivo serviço em `services/foca-service-mock.js`.
+
+## <a name="aula-22">Aula 22 - Laboratório parte 1 do trabalho</a>
+
+Esclarecimento de dúvidas da [parte 1 do trabalho](trabs/PI-1819-1-Trab-P1.pdf)
