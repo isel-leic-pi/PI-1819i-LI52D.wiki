@@ -509,6 +509,15 @@ module.exports = (app) => {
     app.use(postBundle)
     app.use(getBundle)
     app.use(resourceNotFound)
+
+    function postBundle(req, res) {
+        if(req.method == 'POST' && pathname == '/api/bundle') {
+            ...
+            return true
+        }
+        return false
+    }
+    ...
 }
 ```
 
