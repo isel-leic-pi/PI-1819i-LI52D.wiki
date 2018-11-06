@@ -21,6 +21,7 @@
 * [Aula 20 - Servidor Web; Módulo http](#aula-20)
 * [Aula 21 - Laboratório parte 1 do trabalho](#aula-21)
 * [Aula 22 - Laboratório parte 1 do trabalho](#aula-22)
+* [Aula 23 - Resolução do TPC09 -- função parallel](#aula-23)
 
 **Livro de Referência**: [Node.js 8 the Right Way](https://pragprog.com/book/jwnode2/node-js-8-the-right-way)
 
@@ -573,3 +574,8 @@ Esclarecimento de dúvidas da [parte 1 do trabalho](trabs/PI-1819-1-Trab-P1.pdf)
 ## <a name="aula-22">Aula 22 - Laboratório parte 1 do trabalho</a>
 
 Esclarecimento de dúvidas da [parte 1 do trabalho](trabs/PI-1819-1-Trab-P1.pdf)
+
+## <a name="aula-23">Aula 23 - Resolução do TPC09 -- função parallel</a>
+
+* Implementação de uma função `parallel(tasks, callback)` -- _Run the `tasks` array of functions in parallel. If any of the functions pass an error to its callback, the main `callback` is immediately called with the value of the error. Once the `tasks` have completed, the results are passed to the final `callback` as an array._
+
