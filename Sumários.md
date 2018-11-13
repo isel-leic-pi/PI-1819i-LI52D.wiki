@@ -489,6 +489,7 @@ curl -X POST
 
 
 ## <a name="aula-20">Aula 20 - Servidor Web; Módulo http</a>
+_30-10-2018_
 
 * `const http = require('http')` -- modulo `http`
 * `http.createServer(requestListener).listen(port)`
@@ -547,6 +548,7 @@ function WebServer() {
 * [Anatomy of an HTTP Transaction](https://nodejs.org/en/docs/guides/anatomy-of-an-http-transaction/)
 
 ## <a name="aula-21">Aula 21 - Laboratório parte 1 do trabalho</a>
+_2-11-2018_
 
 Esclarecimento de dúvidas da [parte 1 do trabalho](trabs/PI-1819-1-Trab-P1.pdf).
 
@@ -572,10 +574,21 @@ Esclarecimento de dúvidas da [parte 1 do trabalho](trabs/PI-1819-1-Trab-P1.pdf)
 5. Prosseguir com a implementação das restantes rotas do ponto 1. em `web-api/foca-web-api.js` e respectivo serviço em `services/foca-service-mock.js`.
 
 ## <a name="aula-22">Aula 22 - Laboratório parte 1 do trabalho</a>
-
+_2-11-2018_
 Esclarecimento de dúvidas da [parte 1 do trabalho](trabs/PI-1819-1-Trab-P1.pdf)
 
 ## <a name="aula-23">Aula 23 - Resolução do TPC09 -- função parallel</a>
+_6-11-2018_
 
 * Implementação de uma função `parallel(tasks, callback)` -- _Run the `tasks` array of functions in parallel. If any of the functions pass an error to its callback, the main `callback` is immediately called with the value of the error. Once the `tasks` have completed, the results are passed to the final `callback` as an array._
+
+## <a name="aula-24">Aula 24 - Laboratório parte 1 do trabalho</a>
+_9-11-2018_
+
+Esclarecimento de dúvidas da [parte 1 do trabalho](https://github.com/isel-leic-pi/PI-1819i-LI51D/wiki/PI-1819-1-Trab-P1)
+
+## <a name="aula-25">Aula 25 - Laboratório parte 1 do trabalho</a>
+_9-11-2018_
+
+Esclarecimento de dúvidas da [parte 1 do trabalho](https://github.com/isel-leic-pi/PI-1819i-LI51D/wiki/PI-1819-1-Trab-P1)
 
