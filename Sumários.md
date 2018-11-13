@@ -22,6 +22,9 @@
 * [Aula 21 - Laboratório parte 1 do trabalho](#aula-21)
 * [Aula 22 - Laboratório parte 1 do trabalho](#aula-22)
 * [Aula 23 - Resolução do TPC09 -- função parallel](#aula-23)
+* [Aula 24 - Laboratório parte 1 do trabalho](#aula-24)
+* [Aula 25 - Laboratório parte 1 do trabalho](#aula-25)
+* [Aula 26 - _Router_](#aula-26)
 
 **Livro de Referência**: [Node.js 8 the Right Way](https://pragprog.com/book/jwnode2/node-js-8-the-right-way)
 
@@ -592,3 +595,8 @@ _9-11-2018_
 
 Esclarecimento de dúvidas da [parte 1 do trabalho](https://github.com/isel-leic-pi/PI-1819i-LI51D/wiki/PI-1819-1-Trab-P1)
 
+## <a name="aula-26">Aula 26 - _Router_ </a>
+_13-11-2018_
+
+* Gestão de dependências
+* `Router` API 
