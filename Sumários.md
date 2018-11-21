@@ -11,20 +11,26 @@
 * [Aula 10 - Networking - Cap 3](#aula-10)
 * [Aula 11 - Networking - Cap 3](#aula-11)
 * [Aula 12 - CommonJS, NPM e package.json - Cap 3](#aula-12)
-* [Aula 13 - Testes Unitários - Cap 3](#aula-13)
-* [Aula 14 - HTTP; ElasticSearch](#aula-14)
+* [Aula 13 - Testes Unitários - Cap 5](#aula-13)
+* [Aula 14 - HTTP; ElasticSearch - Cap 6](#aula-14)
 * [Aula 15 - Laboratório 3](#aula-15)
 * [Aula 16 - Laboratório 3](#aula-16)
 * [Aula 17 - Laboratório 3](#aula-17)
-* [Aula 18 - _Manipulating Documents RESTfully_ (Cap 7)](#aula-18)
-* [Aula 19 - Composição de operações assíncronas](#aula-19)
-* [Aula 20 - Servidor Web; Módulo http](#aula-20)
+* [Aula 18 - _Manipulating Documents RESTfully_ - Cap 7](#aula-18)
+* [Aula 19 - Composição de operações assíncronas - Cap 7](#aula-19)
+* [Aula 20 - Servidor Web; Módulo http - Cap 7](#aula-20)
 * [Aula 21 - Laboratório parte 1 do trabalho](#aula-21)
 * [Aula 22 - Laboratório parte 1 do trabalho](#aula-22)
 * [Aula 23 - Resolução do TPC09 -- função parallel](#aula-23)
 * [Aula 24 - Laboratório parte 1 do trabalho](#aula-24)
 * [Aula 25 - Laboratório parte 1 do trabalho](#aula-25)
 * [Aula 26 - _Router_](#aula-26)
+* [Aula 27 - Laboratório parte 1 do trabalho](#aula-27)
+* [Aula 28 - Laboratório parte 1 do trabalho](#aula-28)
+* [Aula 29 - Express (Cap 7)](#aula-29)
+* [Aula 30 - Promise (Cap 7)](#aula-30)
+* [Aula 31 - `async` / `await` (Cap 7)](#aula-31)
+
 
 **Livro de Referência**: [Node.js 8 the Right Way](https://pragprog.com/book/jwnode2/node-js-8-the-right-way)
 
@@ -600,3 +606,74 @@ _13-11-2018_
 
 * Gestão de dependências
 * `Router` API 
+
+## <a name="aula-27">Aula 27 - Laboratório parte 1 do trabalho</a>
+_16-11-2018_
+
+## <a name="aula-28">Aula 28 - Laboratório parte 1 do trabalho</a>
+_16-11-2018_
+
+
+## <a name="aula-29">Aula 29 - Express</a>
+_20-11-2018_
+
+* `express`: extensão do `connect`
+* `express`: `connnect` + funcionalidades:
+    * _Routing_ -- API com suporte para cada método HTTP, e.g. `app.get(path, …)`, `app.post(path, …)`, etc
+    * `resp.send()` -- inclui chamada ao `end()` no fim e assume um `content-type` HTML
+    * `resp.json()` -- serializa (`JSON.stringify`) objecto em JSON e assume `contente-type` JSON.
+* `express`/`connect` -- forma um _stack_ de _Middlewares_
+* _Middleware_ - Componente de SW que pode ser agregado com outros _**Middlewares**_ formando um _**stack**_ para atendimento de pedidos HTTP.
+* _Middleware_:
+    * função com o descritor `(req, resp, next) => void`
+    * **1)** passa ao próximo _mw_ (i.e. `next()`) ou **2)** termina a execução do _stack_
+* API do `express`:
+    * `const express = require('express')` -- uma função
+    * `const app = express()` -- instancia de um _Stack_
+    * `app.use((req, resp, next) => {…})` -- adiciona um _Middleware_ ao _stack_
+    * `http.createServer(app)` -- adiciona o _stack_ como _handler_ do servidor HTTP
+* Middleware de erro: `(err, req, resp, next) => void` e utilização de `next(err)`
+* _Route parameters_ : `app.use('/path1/:<argName>', (req, res) => { req.params.<argName>}`
+* Utilização do Middleware `morgan` para _logging_
+
+***
+
+Node.js 8 the right way: 
+* Capítulo 7 - Advantages of Express
+* Capítulo 7 - Serving APIs with Express
+
+## <a name="aula-30">Aula 30 - Promises</a>
+_23-11-2018_
+
+* Execução de uma função termina com: conclusão (_sucesso_) `^` excepção (_falha_);
+* Modelos assíncronos: 
+  1. _callback_ `(err, data) => {...}` -- `err` e `data` traduzem os 2 casos de _sucesso_ ou _falha_.
+  2. `EventEmitters` usam dois eventos distintos `.on('error')` e `.on('data')`.
+  3. `Promise` é um objecto que encapsula os dois possíveis resultados: _sucesso_ ou _falha_
+  4. `async` / `await` -- semelhante ao idioma síncrono.
+* Uma `Promise` pode: 
+  * ser concluída com sucesso (`resolved`) ou falha (`rejected`)
+  * adicionar um callback a cada caso através de `.then()` ou `.catch()`
+  * ter um dos 3 estados: `pending`, `resolved`, ou  `rejected`
+* Exemplo `delay(timeout, success)`
+* `Promise.all()` substituição do `parallel()`
+* `then()` como um `map()` ou `flatMap()`
+
+***
+
+Node.js 8 the right way: 
+* Capítulo 7 - Simplifying Code Flows with Promises
+
+## <a name="aula-32">Aula 32 - `async` / `await`</a>
+_23-11-2018_
+
+* Transformar a API do serviço `bundle` de _callback_ para `Promise`
+* Reformulação de `bundle-web-api` para utilização de `Promise`
+* **Problema** de não tratamento do caso de falha -- ausência do `.catch(...)`
+* `async` / `await` -- chamada assíncrona escrita num idioma semelhante ao síncrono.
+* **Problema** derivado da ausência do `try/catch`
+
+***
+
+Node.js 8 the right way: 
+* Capítulo 7 - Emulating Synchronous Style with async and await
