@@ -664,7 +664,7 @@ _23-11-2018_
 Node.js 8 the right way: 
 * Capítulo 7 - Simplifying Code Flows with Promises
 
-## <a name="aula-32">Aula 32 - `async` / `await`</a>
+## <a name="aula-31">Aula 31 - `async` / `await`</a>
 _23-11-2018_
 
 * Transformar a API do serviço `bundle` de _callback_ para `Promise`
