@@ -656,7 +656,6 @@ _23-11-2018_
   * adicionar um callback a cada caso através de `.then()` ou `.catch()`
   * ter um dos 3 estados: `pending`, `resolved`, ou  `rejected`
 * Exemplo `delay(timeout, success)`
-* `Promise.all()` substituição do `parallel()`
 * `then()` como um `map()` ou `flatMap()`
 
 ***
@@ -664,10 +663,22 @@ _23-11-2018_
 Node.js 8 the right way: 
 * Capítulo 7 - Simplifying Code Flows with Promises
 
-## <a name="aula-31">Aula 31 - `async` / `await`</a>
+## <a name="aula-31">Aula 31 - `Promise.all` / `await`</a>
 _23-11-2018_
 
+* `Promise.all()` substituição do `parallel()`
 * Transformar a API do serviço `bundle` de _callback_ para `Promise`
+* Tecnica de passagem de mais que 1 valor entre continuações: 
+```js
+    return Promise.all(                  // P<[String, Bundle]>
+                [                        // [P<String>, P<Bundle>]
+                    Promise.resolve(id), // P<String>
+                    service.get(id)])    // P<Bundle>
+```
+
+## <a name="aula-32">Aula 32 - `async` / `await`</a>
+_23-11-2018_
+
 * Reformulação de `bundle-web-api` para utilização de `Promise`
 * **Problema** de não tratamento do caso de falha -- ausência do `.catch(...)`
 * `async` / `await` -- chamada assíncrona escrita num idioma semelhante ao síncrono.
