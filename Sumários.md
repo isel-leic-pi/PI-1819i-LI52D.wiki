@@ -29,7 +29,8 @@
 * [Aula 28 - Laboratório parte 1 do trabalho](#aula-28)
 * [Aula 29 - Express (Cap 7)](#aula-29)
 * [Aula 30 - Promise (Cap 7)](#aula-30)
-* [Aula 31 - `async` / `await` (Cap 7)](#aula-31)
+* [Aula 31 - `Promise.all()` (Cap 7)](#aula-31)
+* [Aula 32 - `async` / `await` (Cap 7)](#aula-32)
 
 
 **Livro de Referência**: [Node.js 8 the Right Way](https://pragprog.com/book/jwnode2/node-js-8-the-right-way)
@@ -663,7 +664,7 @@ _23-11-2018_
 Node.js 8 the right way: 
 * Capítulo 7 - Simplifying Code Flows with Promises
 
-## <a name="aula-31">Aula 31 - `Promise.all` / `await`</a>
+## <a name="aula-31">Aula 31 - `Promise.all`</a>
 _23-11-2018_
 
 * `Promise.all()` substituição do `parallel()`
