@@ -56,3 +56,7 @@ parallel(tasks,(err, results) => {
 ```
 
 3. Alterar a implementação do método [addBook()](https://github.com/isel-leic-pi/PI-1819i-LI52D/blob/master/aula19-b4-addBook-to-Bundle/lib/bundles.js#L42) para que os dois pedidos GET de `books` e `bundles` sejam executados em paralelo através da utilização da função `parallel` do ponto 1.
+
+## <a name="tpc-10">TPC 10</a> ##
+
+Implementar a função `addBook` de `bundles` baseada em `Promise` e corrigir o respectivo teste unitário.
