@@ -678,7 +678,7 @@ _23-11-2018_
 ```
 
 ## <a name="aula-32">Aula 32 - `async` / `await`</a>
-_23-11-2018_
+_27-11-2018_
 
 * Reformulação de `bundle-web-api` para utilização de `Promise`
 * **Problema** de não tratamento do caso de falha -- ausência do `.catch(...)`

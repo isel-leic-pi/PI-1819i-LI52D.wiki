@@ -60,3 +60,10 @@ parallel(tasks,(err, results) => {
 ## <a name="tpc-10">TPC 10</a> ##
 
 Implementar a função `addBook` de `bundles` baseada em `Promise` e corrigir o respectivo teste unitário.
+
+## <a name="tpc-11">TPC 11</a> ##
+
+Reformulação de `bundle-web-api` para utilização da nova API de `bundles` baseada em `Promise`.
+
+Validar que a colecção `bundles-i52d.postman_collection.json` continua a passar correctamente os testes unitários.
+
