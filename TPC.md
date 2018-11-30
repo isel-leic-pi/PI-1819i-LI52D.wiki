@@ -67,3 +67,7 @@ Reformulação de `bundle-web-api` para utilização da nova API de `bundles` ba
 
 Validar que a colecção `bundles-i52d.postman_collection.json` continua a passar correctamente os testes unitários.
 
+## <a name="tpc-12">TPC 12</a> ##
+
+Ligar o documento `b4index.html` com a css `bootstrap.css` e adicionar os atributos `class` aos elementos da barra de navegação para adoptarem o respectivo estilo do _bootstrap_.
+

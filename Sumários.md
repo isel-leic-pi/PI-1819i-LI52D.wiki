@@ -680,12 +680,54 @@ _23-11-2018_
 ## <a name="aula-32">Aula 32 - `async` / `await`</a>
 _27-11-2018_
 
-* Reformulação de `bundle-web-api` para utilização de `Promise`
-* **Problema** de não tratamento do caso de falha -- ausência do `.catch(...)`
 * `async` / `await` -- chamada assíncrona escrita num idioma semelhante ao síncrono.
-* **Problema** derivado da ausência do `try/catch`
 
 ***
 
 Node.js 8 the right way: 
 * Capítulo 7 - Emulating Synchronous Style with async and await
+
+## <a name="aula-33">Aula 33 - `async` / `await` and `Promise.all()`</a>
+_30-11-2018_
+
+* Resolução do TPC
+* Reformulação de `bundle-web-api` para utilização de `Promise`
+* **Problema** de não tratamento do caso de falha -- ausência do `.catch(...)`
+* **Problema** derivado da ausência do `try/catch`
+* Comparação entre o idioma com `Promise` versus `async` / `await`
+* Problema da chamada sequencial entre `await`s independentes.
+
+***
+
+Node.js 8 the right way: 
+* Capítulo 7 - Emulating Synchronous Style with async and await
+
+## <a name="aula-34">Aula 34 - HTML e CSS</a>
+_30-11-2018_
+
+* HTML: estrutura e significado do conteúdo
+* Elementos, Tags e Atributos
+* Nós de texto
+* Estrutura obrigatória de um Documento HTML:
+   * `<!DOCTYPE html>`
+   * `<html>`, `<body>`
+   * `<head>`
+   * `<meta charset="utf-8">`
+* _self-closing elements_: `<img>`, `<br>`, `<hr>`, etc
+* Elementos para organização semântica: `<caption>`, `<thead>`, `<nav>`, etc
+
+***
+
+* CSS: linguagem de apresentação para definir a aparência do conteúdo
+* CSS: _Selector_, _Properties_ e _Values_
+* Sintaxe: `selector{propriedade:valor; ...}`
+* _inline_, _internal_ e _external_ styles.
+* Default styles. CSS resets e.g. Eric Meyers reset
+
+***
+
+* **GetBootstrap**
+* `<link href="bootstrap.min.css" rel="stylesheet">`
+* Estilos adequados para dispositivos móveis
+* Exemplos: barras de navegação e formulários.
+
