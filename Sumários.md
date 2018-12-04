@@ -731,3 +731,11 @@ _30-11-2018_
 * Estilos adequados para dispositivos móveis
 * Exemplos: barras de navegação e formulários.
 
+## <a name="aula-35">Aula 35 - Middleware para servir recursos estáticos</a>
+
+* Implementação de um Middleware para o `express` que serve os recursos estáticos tais como: HTML, CSS, fav.ico, etc.
+* ALERTA da importancia do `Content-Type`.
+* Exemplo do IE que não processa a CSS quando não é indicado o `Content-Type=text/css`
+* Utilização do _Middleware_ `express.static()`
+* Atençao ao código `304` e de como o `express.static()` mantém uma cache dos recursos.
+
