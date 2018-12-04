@@ -31,7 +31,7 @@
 * [Aula 30 - Promise (Cap 7)](#aula-30)
 * [Aula 31 - `Promise.all()` (Cap 7)](#aula-31)
 * [Aula 32 - `async` / `await` (Cap 7)](#aula-32)
-* [Aula 33 - `async` / `await` and `Promise.all() (Cap 7)](#aula-33)
+* [Aula 33 - `async` / `await` and `Promise.all()` (Cap 7)](#aula-33)
 * [Aula 34 - HTML, CSS, Bootstrap (prólogo do Cap 8)](#aula-34)
 * [Aula 35 - Middleware para servir recursos estáticos (prólogo do Cap 8)](#aula-35)
 
