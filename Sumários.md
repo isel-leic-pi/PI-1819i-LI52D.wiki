@@ -34,6 +34,8 @@
 * [Aula 33 - `async` / `await` and `Promise.all()` (Cap 7)](#aula-33)
 * [Aula 34 - HTML, CSS, Bootstrap (prólogo do Cap 8)](#aula-34)
 * [Aula 35 - Middleware para servir recursos estáticos (prólogo do Cap 8)](#aula-35)
+* [Aula 36 - front-end Javascript (Cap 8 -- `fetch()`)](#aula-36)
+* [Aula 37 - Aula 37 - front-end Templates (Cap 8 -- `Handlebars`)](#aula-37)
 
 **Livro de Referência**: [Node.js 8 the Right Way](https://pragprog.com/book/jwnode2/node-js-8-the-right-way)
 
@@ -741,3 +743,65 @@ _30-11-2018_
 * Utilização do _Middleware_ `express.static()`
 * Atençao ao código `304` e de como o `express.static()` mantém uma cache dos recursos.
 
+## <a name="aula-36">Aula 36 - front-end Javascript</a>
+
+* Ligação do `bookSearch.html` ao JavaScript front-end `bookSearch.js`:
+  1. Faz um pedido de pesquisa à rota `/api/books/search` -- **AJAX**
+  2. Actualiza a UI via **DOM**
+* _front-end_ -- conjunto de recursos HTML, CSS e JavaScript, processados pelo browser que produzem a UI.
+* Distinção entre rotas: 
+  * RESTFul -- respostas com _payload_ em JSON e.g. `/api/bundle`
+  * Servem recursos estáticos e.g. `/public`
+* `AJAX` -- _Asynchronous JavaScript And XML_
+* `XMLHttpRequest` -- suporte do browser para AJAX. 
+* `fetch()` alternativa com API baseada em `Promise`
+* `fetch()` utilização em `bookSearch.js` para pedido à rota `/api/books/search`
+
+* DOM -- Define a estrutura lógica, forma de acesso e manipulação de documentos.
+* Obter elementos. `document`: `document::getElementById()` e `document::querySelector()`
+* `document.body`
+* Propriedade DOM de manipulação de elementos: 
+  * `innerHtml` -- `String` com conteudo HTML dos elementos descendentes
+
+## <a name="aula-37">Aula 37 - front-end Templates</a>
+
+`Event` – _EventHandler_ and _EventListener_
+
+    interface EventTarget:Node{ 
+         void  addEventListener( String type, EventListener listener, bool Capture/Buble);
+    }
+
+* `node.["on" + type] = callback`;
+* 1º fase de captura: percorre a árvore desde a raiz até ao nó destinatário
+* 2ª fase bubble: o inverso.
+* `Event.preventDefault()` - cancela a captura;
+* `Event.stopPropagation()` - cancela a propagação bubble;
+
+***
+
+* _View_ -- templates das representações HTML
+* **handlebars** _semantic templates_
+   1. `const handlebars = require('handlebars')`
+   2. `const template = handlebars.compile(source)`
+   3. `const html = template(data)`
+* `data` -- **objecto contexto** -- referência na _view_ através de `{{.}}`
+* Instruções de controlo de fluxo na _view handlebars_ : 
+   * `{{#each property-array}} … {{/each}}`
+   * `{{#if }} ...{{else }}`
+
+***
+
+* Recursos estáticos constituintes do _front-end_ na pasta `public`: 
+
+<img src="https://raw.githubusercontent.com/wiki/isel-leic-pi/PI-1819i-LI51N/front-end-public.jpg" width="200"/>
+
+* Dependências especificadas em `bookSearch.html`:
+
+```html
+    <link rel="stylesheet" href="bootstrap.css"> 
+    <script src="handlebars.js"></script> <!-- Adds a global object Handlebars -->
+    <script src="bookSearch.js"></script>        
+</head>
+<body>
+        <iframe src="bookSearchResults.hbs" id="frameSearchResults" style="width:0; height:0; border:0; border:none"></iframe>
+```
