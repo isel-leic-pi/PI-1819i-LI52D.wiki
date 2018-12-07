@@ -71,3 +71,6 @@ Validar que a colecção `bundles-i52d.postman_collection.json` continua a passa
 
 Ligar o documento `b4index.html` com a css `bootstrap.css` e adicionar os atributos `class` aos elementos da barra de navegação para adoptarem o respectivo estilo do _bootstrap_.
 
+## <a name="tpc-13">TPC 13</a> ##
+
+Em `bookSearch.js`, a partir do resultado da pesquisa de livros (i.e. array `books`) devem construir dinamicamente uma tabela HTML com base num template `Handlebars`.
