@@ -36,6 +36,8 @@
 * [Aula 35 - Middleware para servir recursos estáticos (prólogo do Cap 8)](#aula-35)
 * [Aula 36 - front-end Javascript (Cap 8 -- `fetch()`)](#aula-36)
 * [Aula 37 - Aula 37 - front-end Templates (Cap 8 -- `Handlebars`)](#aula-37)
+* [Aula 38 - Webpack -- front-end builder](#aula-38)
+
 
 **Livro de Referência**: [Node.js 8 the Right Way](https://pragprog.com/book/jwnode2/node-js-8-the-right-way)
 
@@ -736,6 +738,7 @@ _30-11-2018_
 * Exemplos: barras de navegação e formulários.
 
 ## <a name="aula-35">Aula 35 - Middleware para servir recursos estáticos</a>
+_4-12-2018_
 
 * Implementação de um Middleware para o `express` que serve os recursos estáticos tais como: HTML, CSS, fav.ico, etc.
 * ALERTA da importancia do `Content-Type`.
@@ -744,6 +747,7 @@ _30-11-2018_
 * Atençao ao código `304` e de como o `express.static()` mantém uma cache dos recursos.
 
 ## <a name="aula-36">Aula 36 - front-end Javascript</a>
+_7-12-2018_
 
 * Ligação do `bookSearch.html` ao JavaScript front-end `bookSearch.js`:
   1. Faz um pedido de pesquisa à rota `/api/books/search` -- **AJAX**
@@ -764,6 +768,7 @@ _30-11-2018_
   * `innerHtml` -- `String` com conteudo HTML dos elementos descendentes
 
 ## <a name="aula-37">Aula 37 - front-end Templates</a>
+_7-12-2018_
 
 `Event` – _EventHandler_ and _EventListener_
 
@@ -805,3 +810,23 @@ _30-11-2018_
 <body>
         <iframe src="bookSearchResults.hbs" id="frameSearchResults" style="width:0; height:0; border:0; border:none"></iframe>
 ```
+
+## <a name="aula-38">Aula 38 - Webpack -- front-end builder</a>
+_11-12-2018_
+
+* Webpack -- _bundle your assets_
+* _Combines **assets** into a single javascript file - **bundle.js**_ 
+* Vantagens: 
+  * Reutilização de módulos node.js entre cliente (font-end) e servidor(back-end)
+  * _Transpiling_ para versões anteriores JS
+  * Reduzir o número de pedidos HTTP
+* `webpack.config.js`: `module.exports = { entry: './src/index.js' };`
+* `webpack.config.js` `--->` `entry`  `--->` _root file_
+* `webpack.config.js`: `output`, `loaders`, `plugins`
+   * **loader** -- resolve o `require` no _front-end_
+      * Exemplo: `style-loader` e `css-loader`
+   * Modelo de **plug-ins**. Exemplo: `html-webpack-plugin`
+      * `html-webpack-plugin` -- `plugins: [new HtmlWebpackPlugin()]`
+* `html-loader` -- resolução de fontes imagens. 
+* `devtool: 'source-map'`
+
