@@ -39,6 +39,7 @@
 * [Aula 38 - Webpack -- front-end builder](#aula-38)
 * [Aula 39 - SPA hash-based routing (Cap 8)](#aula-39)
 * [Aula 40 - Aula 40 - Webpack middleware e nconf (Cap 9)](#aula-40)
+* [Aula 41 - Aula 41 - Cookies; Session; (Cap 9)](#aula-41)
 
 **Livro de Referência**: [Node.js 8 the Right Way](https://pragprog.com/book/jwnode2/node-js-8-the-right-way)
 
@@ -881,3 +882,30 @@ Node.js 8 the right way:
 
 Node.js 8 the right way: 
 * Capítulo 9 - Setting Up the Initial Project
+
+## <a name="aula-41">Aula 41 - Cookies; Session</a>
+
+* **Autenticação** inclui:
+     * Credenciais `--->` Identidade de um utilizador
+     * _User ID_ (_token_) em pedidos HTTP seguintes – `COOKIE  ---> user`.
+
+***
+
+* Introdução à manutenção de estado no cliente (_browser_) através de Cookies
+* Parametrização de cookies com: `expires`, `domain` e `path`
+* Módulo _node js_ `cookie-parser`
+* Exempos de utilização:
+   * Leitura: `req.cookies`
+   * Escrita: `resp.cookie(nome, valor)`
+* Setup Mw de manutenção de sessão: `app.use(expressSession({...}))`
+* Introspecção do objecto `req.session`
+
+***
+
+Interrupção para inquérito de um trabalho de mestrado de Química co-orientado por
+um docente de Matemática. 
+
+***
+
+Node.js 8 the right way: 
+* Capítulo 9 - Managing User Sessions in Express
