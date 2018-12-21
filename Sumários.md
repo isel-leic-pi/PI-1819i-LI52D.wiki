@@ -40,6 +40,8 @@
 * [Aula 39 - SPA hash-based routing (Cap 8)](#aula-39)
 * [Aula 40 - Aula 40 - Webpack middleware e nconf (Cap 9)](#aula-40)
 * [Aula 41 - Aula 41 - Cookies; Session; (Cap 9)](#aula-41)
+* [Aula 42 - Autenticação e `passport` (Cap 9)](#aula-42)
+* [Aula 43 - Autenticação e `passport` (Cap 9)](#aula-43)
 
 **Livro de Referência**: [Node.js 8 the Right Way](https://pragprog.com/book/jwnode2/node-js-8-the-right-way)
 
@@ -909,3 +911,68 @@ um docente de Matemática.
 
 Node.js 8 the right way: 
 * Capítulo 9 - Managing User Sessions in Express
+
+
+      
+## <a name="aula-42">Aula 42 - Autenticação e `passport`</a>
+
+* **Autenticação** inclui:
+     * Credenciais `--->` Identidade de um utilizador
+     * _User ID_ (_token_) em pedidos HTTP seguintes --- `COOKIE  ---> user`.
+
+* `passport` inclui:
+   1. `passport.session()` - _middleware_ que: `session` `--->` `user`
+   2. `passport.initialize()` - _middleware_ que adiciona a `req`: 
+      * `req.login(user, cb)` `--->` `req.user` + `userId` em sessão (usado pelo Mw do ponto 1.)
+      * `req.isAuthenticated()` `--->` `true` ou `false`, consoante `req.login()` ou `req.logout()`
+      * `req.logout()` `--->` limpa: `req.user` + `userId` da sessão 
+
+***
+
+* `body-parser` inclusão no `bundles_server`
+* BD: 
+   1. novo índice para `users` estrutura `{username, fullname, password}`
+   2. relação `bundles::user_id` `---->` `users`
+* serviço `lib/bundle.js`:
+   1. API com `userId`
+   2. suporte para `refresh` API ([_Near real-time search_](https://www.elastic.co/guide/en/elasticsearch/guide/current/near-real-time.html))
+* Front-end Views:
+   * `main.html` -- com 3 zonas:`divMain`, `divAlerts` e `divNavbar`
+   * `app/views/navbar.hbs` -- objecto contexto `{auth: boolean, fullname: string}`
+   * `app/views/alerts.hbs` -- objecto contexto `{type: string, message: string}`
+   * `app/views/bundlesCreate.hbs` -- formulário
+   * `app/views/bundlesList.hbs` -- tabela de _bundles_ de um utilizador
+* Front-end JS:
+   * `app/js/entry.js` -- `fetch` sessão, estado de autenticação e render _navbarView_
+   * `app/js/bundles.js` -- `New` _handler_ `=>` 
+      1. Lê `txtBundleName`
+      2. `fetch('api/bundle', {method: 'POST', ...})`
+      3. `fetch('api/bundle')` obtém todos os bundles
+      4. `<table>.remove()` e `divMain.insertAdjacentHTML()`
+
+* **ALERTA**: `...innerHTML += ...` `<versus>` `....insertAdjacentHTML()`
+
+DOM:
+* `document.insertAdjacentHTML()`
+* `Element.remove()`
+
+## <a name="aula-43">Aula 43 -  Autenticação e `passport`</a>
+
+* Rotas `auth-web-api.js`: 
+  * setup do `passport`
+  * `app.get('/api/auth/session')` `=>` `{'auth': req.isAuthenticated(), fullname}`
+  * `app.post('/api/auth/signup')` `=>` cria utilizador na BD e **`req.login()`** (inicia sessão)
+  * `app.post('/api/auth/login')` `=>` valida credenciais e **`req.login()`**
+  * `app.post('/api/auth/signout')` `=>` limpa sessão com **`req.logout()`** **TPC**
+* `req.login(user, callback)`:
+   * o `callback` recebe `error` caso falhe a criar a sessão para o user.
+   * usa o **`passport.serialize`** para obter o identificador que guarda na sessão.
+* serviço `lib/auth.js`:
+  * `createUser(fullname, username, password)`
+  * `getUser(userId)` `=>` chamado pelo **`passport.deserialize`**
+  * `authenticate(username, password)`
+* Rotas `bundles-web-api` protegidas por `checkAuthentication`:
+  * valida **`req.isAuthenticated()`** e se `false` retorna `401 Not authorized`
+* _front-end_ `app/js/bundles` valida sessão e dá alerta caso `auth` seja `false`.
+
+
